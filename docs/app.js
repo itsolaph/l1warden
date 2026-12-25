@@ -70,6 +70,42 @@
     return `<div class="pill-list">${pills.join("")}</div>`;
   }
 
+  function renderHeroSlabs() {
+    const container = $("hero-slabs");
+    const readout = $("viz-readout");
+    if (!container || !reportData) return;
+
+    const acp77 = reportData.chains
+      .filter((c) => c.pchain.isL1)
+      .sort((a, b) => (b.validators.deactivationMaxControlPct || 0) - (a.validators.deactivationMaxControlPct || 0) || b.validators.count - a.validators.count);
+
+    container.style.gridTemplateColumns = `repeat(${acp77.length}, 1fr)`;
+    container.innerHTML = acp77
+      .map((c) => {
+        const pct = Math.max(8, Math.min(100, c.validators.deactivationMaxControlPct ?? 0));
+        const critCls = c.validators.deactivationSingleKeyHalt ? "is-crit" : "";
+        return `<button type="button" class="slab-btn ${critCls}" style="height:${pct}%" data-slab="${esc(c.chainId)}" aria-label="${esc(c.chainName)}: ${pct}% single-key deactivation weight"></button>`;
+      })
+      .join("");
+
+    const showChain = (c) => {
+      const pct = c.validators.deactivationMaxControlPct;
+      const run = c.validators.quorumHaltRunwayDays != null ? `${Math.round(c.validators.quorumHaltRunwayDays)}d halt runway` : "n/a";
+      readout.innerHTML = `<strong>${esc(c.chainName)}</strong> · <span class="rd-crit">${pct}% 1-of-1 key</span> · ${c.validators.count} val · ${run}`;
+    };
+
+    if (acp77[0]) showChain(acp77[0]);
+
+    container.querySelectorAll("[data-slab]").forEach((btn) => {
+      const cid = btn.getAttribute("data-slab");
+      const chain = acp77.find((x) => String(x.chainId) === cid);
+      if (!chain) return;
+      btn.addEventListener("mouseenter", () => showChain(chain));
+      btn.addEventListener("focus", () => showChain(chain));
+      btn.addEventListener("click", () => openDrawer(chain));
+    });
+  }
+
   function setFilterUI(filterName) {
     activeFilter = filterName;
     document.querySelectorAll(".filter-btn").forEach((b) => {
@@ -198,16 +234,18 @@
       const s = reportData.summary;
       const icmCount = reportData.chains.filter((c) => c.evm.teleporterDeployed).length;
 
-      $("rail-total").textContent = `${s.totalChains} (${s.rpcReachableCount} RPC)`;
+      $("rail-total").textContent = s.totalChains;
+      $("rail-rpc").textContent = `/ ${s.rpcReachableCount} RPC`;
       $("rail-l1s").textContent = s.acp77L1Count;
       $("rail-crit").textContent = s.totalCriticalFindings;
-      $("rail-ts").textContent = reportData.generatedAtUtc.replace("T", " ").replace("Z", " UTC");
+      $("rail-ts").textContent = reportData.generatedAtUtc.replace("T", " ").replace("Z", "");
 
       $("f-deact").textContent = `${s.singleKeyDeactivationHaltCount}/${s.acp77L1Count}`;
       $("f-eoa").textContent = `${s.eoaValidatorManagerCount}/${s.rpcReachableCount}`;
       $("f-runway").textContent = `${s.lowRunwayQuorumCount} <30d`;
       $("f-icm").textContent = `${icmCount}/${s.rpcReachableCount} ICM`;
 
+      renderHeroSlabs();
       renderTable();
     } catch (err) {
       $("table-body").innerHTML = `<tr><td colspan="7" class="empty-row">Failed to load snapshot: ${esc(err.message)}</td></tr>`;

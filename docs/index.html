@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>L1Warden — Avalanche L1 Security Observatory</title>
-  <meta name="description" content="Verifiable public safety report cards for every Avalanche L1: ACP-77 P-Chain fee runway, deactivation-owner halt risk, ValidatorManager governance, stateful precompiles, and ICM/Warp posture." />
+  <meta name="description" content="Deterministic P-Chain and EVM safety report cards for every mainnet Avalanche L1: ACP-77 fee runway, single-key deactivation halt risk, ValidatorManager custody, stateful precompiles, and ICM/Warp posture." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -24,21 +24,35 @@
   </header>
 
   <main>
-    <!-- Full-bleed stark #000000 Hero (Tri.wi architecture) -->
+    <!-- Full-bleed stark #000000 Hero -->
     <section class="hero">
-      <div class="hero-media" aria-hidden="true">
-        <img src="assets/hero-monolith.jpg" alt="" loading="eager" decoding="async" />
-      </div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <h1>Verifiable safety for every Avalanche L1.</h1>
+          <h1>21 of 21 Avalanche L1s can be halted by a single key.</h1>
           <p class="hero-lede">
-            Deterministic P-Chain and EVM audits measuring ACP-77 validator fee runway, single-key deactivation halt risk,
-            <code>ValidatorManager</code> custody, and ICM/Warp posture.
+            Deterministic, read-only P-Chain and EVM audits of every mainnet Avalanche L1—verifying ACP-77 fee runway,
+            <code>1-of-1</code> <code>deactivationOwner</code> halt weight (≥33.4%), <code>ValidatorManager</code> custody, and ICM/Warp posture.
           </p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="#leaderboard">Inspect Leaderboard</a>
             <a class="btn btn-outline" href="#methodology">Run CLI Locally</a>
+          </div>
+        </div>
+
+        <!-- Real-data 21-Slab Architectural Visual (1 slab = 1 ACP-77 L1) -->
+        <div class="hero-viz" aria-label="Single-key deactivation weight across 21 ACP-77 Avalanche L1s">
+          <div class="viz-head">
+            <span class="viz-title mono">ACP-77 SINGLE-KEY DEACTIVATION WEIGHT</span>
+            <span class="viz-sub mono">21 MAINNET L1S · CLICK SLAB TO INSPECT</span>
+          </div>
+          <div class="slab-stage">
+            <div class="threshold-line" style="bottom: 33.4%">
+              <span class="threshold-label mono">33.4% HALT THRESHOLD</span>
+            </div>
+            <div class="slab-bars" id="hero-slabs" role="list"></div>
+          </div>
+          <div class="viz-readout mono" id="viz-readout">
+            Hover or click any slab to inspect its P-Chain deactivation concentration.
           </div>
         </div>
       </div>
@@ -47,7 +61,7 @@
         <div class="container hero-rail-grid">
           <div class="rail-item">
             <span class="rail-k">MAINNET L1S AUDITED</span>
-            <span class="rail-v mono" id="rail-total">—</span>
+            <span class="rail-v mono"><span id="rail-total">—</span> <span class="rail-sub" id="rail-rpc"></span></span>
           </div>
           <div class="rail-item">
             <span class="rail-k">ACP-77 SOVEREIGN L1S</span>
@@ -55,58 +69,48 @@
           </div>
           <div class="rail-item">
             <span class="rail-k">CRITICAL FINDINGS</span>
-            <span class="rail-v mono" id="rail-crit">—</span>
+            <span class="rail-v mono rail-crit" id="rail-crit">—</span>
           </div>
           <div class="rail-item">
             <span class="rail-k">SNAPSHOT (UTC)</span>
-            <span class="rail-v mono" id="rail-ts">Loading…</span>
+            <span class="rail-v mono rail-ts" id="rail-ts">Loading…</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Continuous 1px #CCCCCC Architectural Split Grid (01.–04.) -->
+    <!-- Aligned 1px #CCCCCC 2x2 Findings Grid -->
     <section id="findings" class="findings-band" aria-label="Key mainnet findings">
-      <div class="findings-header container">
-        <h2>Live Mainnet Posture</h2>
-        <p class="muted-note" id="findings-sub">Reproduced directly from Avalanche P-Chain &amp; public L1 EVM RPCs.</p>
-      </div>
-      <div class="findings-grid">
-        <button type="button" class="finding-cell cell-light" data-jump-filter="acp77">
-          <div class="finding-top">
-            <span class="finding-num mono">01.</span>
+      <div class="container">
+        <div class="findings-header">
+          <h2>Live Mainnet Posture</h2>
+          <p class="muted-note">Reproduced directly from Avalanche P-Chain &amp; public L1 EVM RPCs.</p>
+        </div>
+        <div class="findings-grid">
+          <button type="button" class="finding-cell cell-light" data-jump-filter="acp77">
             <span class="finding-stat mono stat-crit" id="f-deact">—</span>
-          </div>
-          <h3>Single-Key Deactivation Halt</h3>
-          <p>ACP-77 mainnet L1s where a single <code>1-of-1</code> P-Chain <code>deactivationOwner</code> address controls ≥33.4% of active validator weight.</p>
-        </button>
+            <h3>Single-Key Deactivation Halt</h3>
+            <p>ACP-77 mainnet L1s where a single <code>1-of-1</code> P-Chain <code>deactivationOwner</code> address controls ≥33.4% of active validator weight.</p>
+          </button>
 
-        <button type="button" class="finding-cell cell-tint" data-jump-filter="critical">
-          <div class="finding-top">
-            <span class="finding-num mono">02.</span>
+          <button type="button" class="finding-cell cell-tint" data-jump-filter="critical">
             <span class="finding-stat mono stat-crit" id="f-eoa">—</span>
-          </div>
-          <h3>EOA ValidatorManager Custody</h3>
-          <p>Publicly RPC-reachable L1s whose on-chain <code>ValidatorManager</code> or proxy admin resolves to a single Externally Owned Account.</p>
-        </button>
+            <h3>EOA ValidatorManager Custody</h3>
+            <p>Publicly RPC-reachable L1s whose on-chain <code>ValidatorManager</code> or proxy admin resolves to a single Externally Owned Account.</p>
+          </button>
 
-        <button type="button" class="finding-cell cell-tint" data-jump-filter="runway">
-          <div class="finding-top">
-            <span class="finding-num mono">03.</span>
+          <button type="button" class="finding-cell cell-tint" data-jump-filter="runway">
             <span class="finding-stat mono stat-warn" id="f-runway">—</span>
-          </div>
-          <h3>ACP-77 Fee Runway Exposure</h3>
-          <p>Tracks days until ≥33.4% of validator weight exhausts its P-Chain AVAX balance at the <code>512 nAVAX/sec</code> continuous fee floor.</p>
-        </button>
+            <h3>ACP-77 Fee Runway Exposure</h3>
+            <p>Tracks days until ≥33.4% of validator weight exhausts its P-Chain AVAX balance at the <code>512 nAVAX/sec</code> continuous fee floor.</p>
+          </button>
 
-        <button type="button" class="finding-cell cell-light" data-jump-filter="icm">
-          <div class="finding-top">
-            <span class="finding-num mono">04.</span>
+          <button type="button" class="finding-cell cell-light" data-jump-filter="icm">
             <span class="finding-stat mono" id="f-icm">—</span>
-          </div>
-          <h3>Warp &amp; Teleporter ICM Wiring</h3>
-          <p>Verifies active <code>0x0200…005</code> Warp precompiles, canonical <code>TeleporterMessenger</code> deployment, and 67% Warp forgery Nakamoto.</p>
-        </button>
+            <h3>Warp &amp; Teleporter ICM Wiring</h3>
+            <p>Verifies active <code>0x0200…005</code> Warp precompiles, canonical <code>TeleporterMessenger</code> deployment, and 67% Warp forgery Nakamoto.</p>
+          </button>
+        </div>
       </div>
     </section>
 
