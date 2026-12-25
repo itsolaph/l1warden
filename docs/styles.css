@@ -113,6 +113,7 @@ code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   padding-top: 68px;
   padding-bottom: 64px;
 }
+.hero-copy { min-width: 0; }
 .hero-copy h1 {
   margin: 0 0 20px;
   font-size: clamp(36px, 4.4vw, 56px);
@@ -162,6 +163,8 @@ code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums;
 
 /* Real-data 21-Slab Architectural Visual */
 .hero-viz {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--black-border);
   background: var(--black-surface);
   padding: 18px 20px 16px;
@@ -719,8 +722,10 @@ code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums;
 @media (max-width: 600px) {
   .container { padding-left: 16px; padding-right: 16px; }
   .nav-links a:not(.nav-cta) { display: none; }
+  .hero-viz { padding: 14px 14px 12px; }
   .slab-stage { height: 150px; }
-  .slab-bars { gap: 3px; }
+  .slab-bars { gap: 2px; }
+  .viz-readout { white-space: normal; line-height: 1.4; }
   .controls input { width: 100%; }
   .kv-grid { grid-template-columns: 1fr; }
 }
