@@ -1,0 +1,2994 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-25T14:36:25Z",
+  "acp77MinFeeNavaxPerSec": 512,
+  "summary": {
+    "totalChains": 22,
+    "acp77L1Count": 21,
+    "rpcReachableCount": 6,
+    "totalCriticalFindings": 27,
+    "singleKeyDeactivationHaltCount": 21,
+    "lowRunwayQuorumCount": 1,
+    "eoaValidatorManagerCount": 5,
+    "avgScore": 62.1
+  },
+  "chains": [
+    {
+      "chainName": "Gunz L1",
+      "chainId": "43419",
+      "explorerUrl": "https://gunzscan.io",
+      "description": "",
+      "pchain": {
+        "subnetId": "2MbQjnTg3yxEtZBfnamboi7K9AajwNq7WExiwReBQSBtwbBVer",
+        "platformChainId": "2M47TxWHGnhNtq6pM5zPXdATBtuqubxn5EPFgFmEawCQr9WFML",
+        "isL1": false,
+        "conversionID": "11111111111111111111111111111111LpoYY",
+        "managerChainID": "11111111111111111111111111111111LpoYY",
+        "managerAddress": null,
+        "controlKeys": [
+          "P-avax1pjht9ute9ltycungrh6du0sapan5tldcs988je"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 11,
+        "totalWeight": 220,
+        "top1WeightPct": 9.1,
+        "nakamoto33": 4,
+        "nakamoto67": 8,
+        "minRunwayDays": null,
+        "quorumHaltRunwayDays": null,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": null,
+        "deactivationController": null,
+        "deactivationSingleKeyHalt": false
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/gunzilla/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": null,
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "WARN",
+          "evidence": "Legacy permissioned subnet (threshold 1-of-1 control keys)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "PASS",
+          "evidence": "11 active validators on P-Chain",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "PASS",
+          "evidence": "Requires >= 4 validators to halt consensus",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "PASS",
+          "evidence": "Requires >= 8 validators to forge a 67% Warp signature",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "Legacy subnet (no ACP-77 continuous P-Chain balance depletion)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "PASS",
+          "evidence": "Not applicable to legacy subnets",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "WARN",
+          "evidence": "Legacy P-Chain control keys govern validators (no EVM ValidatorManager)",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 82,
+      "grade": "A",
+      "criticalCount": 0,
+      "warnCount": 2
+    },
+    {
+      "chainName": "Henesys",
+      "chainId": "68414",
+      "explorerUrl": "https://subnets.avax.network/henesys",
+      "description": "The Henesys L1 drives the MapleStory Universe, a groundbreaking expansion of Nexon's iconic MapleStory franchise. MapleStory Universe is an innovative virtual world ecosystem that leverages thepower o",
+      "pchain": {
+        "subnetId": "jmLmezoViv3F72XLzpdmSNk3qLEGb72g5EYkp3ij4wHXPF2KN",
+        "platformChainId": "2LFmzhHDKxkreihEtPanVmofuFn63bsh8twnRXEbDhBtCJxURB",
+        "isL1": true,
+        "conversionID": "2TTyu3NBmsrMbQ3MWtR925gUKWgrEErXKosYRGCAPfY1xgSJ2d",
+        "managerChainID": "2LFmzhHDKxkreihEtPanVmofuFn63bsh8twnRXEbDhBtCJxURB",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 12,
+        "totalWeight": 1200,
+        "top1WeightPct": 8.3,
+        "nakamoto33": 5,
+        "nakamoto67": 9,
+        "minRunwayDays": 149.3,
+        "quorumHaltRunwayDays": 180.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://henesys-rpc.msu.io",
+        "rpcReachable": true,
+        "blockNumber": 23774522,
+        "warpEnabled": true,
+        "warpBlockchainID": "0xaf6a974f467006d94388f438014162dd12ec2d1475c48faf09ffe7222d59e478",
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": true
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": "0x3988a05bb924d829e83e4b457080347c59e058aa",
+          "kind": "EOA",
+          "detail": "Single Externally Owned Account"
+        },
+        "proxyAdmin": {
+          "address": "0xc0ffee1234567890abcdef1234567890abcdef34",
+          "kind": "CONTRACT_OWNED",
+          "subOwner": "0x3988a05bb924d829e83e4b457080347c59e058aa",
+          "detail": "Contract (owner 0x3988a05b...)"
+        },
+        "implementation": "0x0c0deba5e0000000000000000000000000000000"
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2TTyu3NBmsrM...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "PASS",
+          "evidence": "12 active validators on P-Chain",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "PASS",
+          "evidence": "Requires >= 5 validators to halt consensus",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "PASS",
+          "evidence": "Requires >= 9 validators to forge a 67% Warp signature",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "180 days until >=33.4% weight runs out of P-Chain AVAX (min val: 149d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "CRITICAL",
+          "evidence": "Single EOA (0x3988a05b...) controls ValidatorManager / ProxyAdmin",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "PASS",
+          "evidence": "Warp precompile active + canonical TeleporterMessenger deployed",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "PASS",
+          "evidence": "Static fee/reward config (no mutable FeeManager/RewardManager active)",
+          "weight": 10
+        }
+      ],
+      "score": 76,
+      "grade": "C",
+      "criticalCount": 2,
+      "warnCount": 0
+    },
+    {
+      "chainName": "Dinari Financial Network",
+      "chainId": "202110",
+      "explorerUrl": "https://subnets.avax.network/dinari",
+      "description": "",
+      "pchain": {
+        "subnetId": "2Ee4oBUute1PV5XaeS4b256eLH98r4NE8YgzX5nSX4cUxvtgre",
+        "platformChainId": "C5GXnNHNEfDxUydtjZ5B5J6XspdAZJGLsX3u4wxCXZgE3N4Gq",
+        "isL1": true,
+        "conversionID": "22UiReNYy9ZbVtwaKxJ7K8p1pW3rV59pHP2bhCumFZpQVTcjbz",
+        "managerChainID": "C5GXnNHNEfDxUydtjZ5B5J6XspdAZJGLsX3u4wxCXZgE3N4Gq",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 10,
+        "totalWeight": 1000,
+        "top1WeightPct": 10.0,
+        "nakamoto33": 4,
+        "nakamoto67": 7,
+        "minRunwayDays": 116.3,
+        "quorumHaltRunwayDays": 116.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/dinari/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 22UiReNYy9Zb...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "PASS",
+          "evidence": "10 active validators on P-Chain",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "PASS",
+          "evidence": "Requires >= 4 validators to halt consensus",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "PASS",
+          "evidence": "Requires >= 7 validators to forge a 67% Warp signature",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "116 days until >=33.4% weight runs out of P-Chain AVAX (min val: 116d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain C5GXnNHNEf... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 73,
+      "grade": "B",
+      "criticalCount": 1,
+      "warnCount": 0
+    },
+    {
+      "chainName": "Dexalot L1",
+      "chainId": "432204",
+      "explorerUrl": "https://subnets.avax.network/dexalot",
+      "description": "The Dexalot Exchange EVM subnet is a revolutionary decentralized exchange aiming at bringing the traditional centralized exchange look and feel, through a decentralized on-chain application. Dexalot u",
+      "pchain": {
+        "subnetId": "wenKDikJWAYQs3f2v9JhV86fC6kHZwkFZsuUBftnmgZ4QXPnu",
+        "platformChainId": "21Ths5Afqi5r4PaoV8r8cruGZWhN11y5rxvy89K8px7pKy3P8E",
+        "isL1": true,
+        "conversionID": "2ZLnEfRXdYBS5bdPCCd5M3s5vsfsZTbPRWMbe7KtEp3cT2GK2g",
+        "managerChainID": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+        "managerAddress": "0x05ad6d9cecf4b08e5ee0e636a245776d09810f4c",
+        "controlKeys": [
+          "P-avax174hxgv6pc298zp09ds5nc5pkkfjfcggzn0v04y"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 10,
+        "totalWeight": 5000000,
+        "top1WeightPct": 10.0,
+        "nakamoto33": 4,
+        "nakamoto67": 7,
+        "minRunwayDays": 110.1,
+        "quorumHaltRunwayDays": 127.0,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax1602fh3rchssu8xzvm7yaz48s0ae0gw9p3f0vw0",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/dexalot/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x05ad6d9cecf4b08e5ee0e636a245776d09810f4c",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2ZLnEfRXdYBS...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "PASS",
+          "evidence": "10 active validators on P-Chain",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "PASS",
+          "evidence": "Requires >= 4 validators to halt consensus",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "PASS",
+          "evidence": "Requires >= 7 validators to forge a 67% Warp signature",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "127 days until >=33.4% weight runs out of P-Chain AVAX (min val: 110d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax1602fh3rchssu8xzvm7yaz48s0ae0gw9p3f0vw0) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x05ad6d9cecf4b08e5ee0e636a245776d09810f4c on chain 2q9e4r6Mu3... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 73,
+      "grade": "B",
+      "criticalCount": 1,
+      "warnCount": 0
+    },
+    {
+      "chainName": "StraitsX L1",
+      "chainId": "5566",
+      "explorerUrl": "https://subnets.avax.network/straitsx",
+      "description": "Please refer to the website for more details!",
+      "pchain": {
+        "subnetId": "2W9sERL7Zf7NrWpz7Bzg3fKSEt46gSQaKAU7ntTMSShLy64yMz",
+        "platformChainId": "EJ4DyXHe4ydhsLLMiDPsHtoq5RDqgyao6Lwb9znKhs59q4NQx",
+        "isL1": true,
+        "conversionID": "2K4GZPMfEz8F71DX3mfgu7uPvzoCANwQoYS28qKQxX3Y82qyQo",
+        "managerChainID": "EJ4DyXHe4ydhsLLMiDPsHtoq5RDqgyao6Lwb9znKhs59q4NQx",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax1tnymhxmwhsucg0dqrat7tzmk3f4wgpc2suvlup"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 10,
+        "totalWeight": 1000,
+        "top1WeightPct": 10.0,
+        "nakamoto33": 4,
+        "nakamoto67": 7,
+        "minRunwayDays": 128.3,
+        "quorumHaltRunwayDays": 128.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/straitsx/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2K4GZPMfEz8F...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "PASS",
+          "evidence": "10 active validators on P-Chain",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "PASS",
+          "evidence": "Requires >= 4 validators to halt consensus",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "PASS",
+          "evidence": "Requires >= 7 validators to forge a 67% Warp signature",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "128 days until >=33.4% weight runs out of P-Chain AVAX (min val: 128d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain EJ4DyXHe4y... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 73,
+      "grade": "B",
+      "criticalCount": 1,
+      "warnCount": 0
+    },
+    {
+      "chainName": "technical-ivory-gopher",
+      "chainId": "77974",
+      "explorerUrl": "https://explorer.avax.network/technicali",
+      "description": "",
+      "pchain": {
+        "subnetId": "22NZWmRxBgmwMy6dCueMEv7kxzuTAqvYzDjSJv27tjgH3twfxB",
+        "platformChainId": "BLA3Z8uLTfAgPCnYEKiH7aBAVSwqLH4YqNcf2icaTdwg5voa2",
+        "isL1": true,
+        "conversionID": "ysi2ybVgnSh6S2ac3ZqYtnzxT7rk7RVspmbcz4NmidfrPCbBT",
+        "managerChainID": "BLA3Z8uLTfAgPCnYEKiH7aBAVSwqLH4YqNcf2icaTdwg5voa2",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 10,
+        "totalWeight": 1000,
+        "top1WeightPct": 10.0,
+        "nakamoto33": 4,
+        "nakamoto67": 7,
+        "minRunwayDays": 166.3,
+        "quorumHaltRunwayDays": 166.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/technicali/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID ysi2ybVgnSh6...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "PASS",
+          "evidence": "10 active validators on P-Chain",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "PASS",
+          "evidence": "Requires >= 4 validators to halt consensus",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "PASS",
+          "evidence": "Requires >= 7 validators to forge a 67% Warp signature",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "166 days until >=33.4% weight runs out of P-Chain AVAX (min val: 166d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain BLA3Z8uLTf... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 73,
+      "grade": "B",
+      "criticalCount": 1,
+      "warnCount": 0
+    },
+    {
+      "chainName": "FIFA Blockchain",
+      "chainId": "13322",
+      "explorerUrl": "https://subnets.avax.network/fifa",
+      "description": "The FIFA Blockchain is the dedicated Layer 1 powering FIFA\u2019s official Web3 ecosystem.",
+      "pchain": {
+        "subnetId": "h7egyVb6fKHMDpVaEsTEcy7YaEnXrayxZS4A1AEU4pyBzmwGp",
+        "platformChainId": "SUDoK9P89PCcguskyof41fZexw7U3zubDP2DZpGf3HbFWwJ4E",
+        "isL1": true,
+        "conversionID": "P3i431eheisXnG5uQhRc2M55hbLZqxCyuJZEHxePCdwmomwFR",
+        "managerChainID": "SUDoK9P89PCcguskyof41fZexw7U3zubDP2DZpGf3HbFWwJ4E",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 25,
+        "totalWeight": 19095,
+        "top1WeightPct": 15.7,
+        "nakamoto33": 3,
+        "nakamoto67": 5,
+        "minRunwayDays": 19.1,
+        "quorumHaltRunwayDays": 100.3,
+        "lowRunwayCount30d": 3,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax14x02wv05uakm42vvsd05fd40q00wud7nskp44h",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/fifa/mainnet/rpc",
+        "rpcReachable": true,
+        "blockNumber": 769162,
+        "warpEnabled": true,
+        "warpBlockchainID": "0x39d4ca3c27203a1e04d318f371b36a59a6fc1e588f61dbf29cabfbd3b6f4a487",
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": true
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": "0xe9799c1f6ba420204e9b397269789cb920342f77",
+          "kind": "EOA",
+          "detail": "Single Externally Owned Account"
+        },
+        "proxyAdmin": {
+          "address": "0xc0ffee1234567890abcdef1234567890abcdef34",
+          "kind": "CONTRACT_OWNED",
+          "subOwner": "0xe9799c1f6ba420204e9b397269789cb920342f77",
+          "detail": "Contract (owner 0xe9799c1f...)"
+        },
+        "implementation": "0xa1a98a6f6c6edf7448584a46529d02da0602848d"
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID P3i431eheisX...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "PASS",
+          "evidence": "25 active validators on P-Chain",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 3 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "5 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "100 days until >=33.4% weight runs out of P-Chain AVAX (min val: 19d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax14x02wv05uakm42vvsd05fd40q00wud7nskp44h) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "CRITICAL",
+          "evidence": "Single EOA (0xe9799c1f...) controls ValidatorManager / ProxyAdmin",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "PASS",
+          "evidence": "Warp precompile active + canonical TeleporterMessenger deployed",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "PASS",
+          "evidence": "Static fee/reward config (no mutable FeeManager/RewardManager active)",
+          "weight": 10
+        }
+      ],
+      "score": 65,
+      "grade": "C",
+      "criticalCount": 2,
+      "warnCount": 2
+    },
+    {
+      "chainName": "Beam L1",
+      "chainId": "4337",
+      "explorerUrl": "https://subnets.avax.network/beam",
+      "description": "An opinionated chain built for gaming.",
+      "pchain": {
+        "subnetId": "eYwmVU67LmSfZb1RwqCMhBYkFyG8ftxn6jAwqzFmxC9STBWLC",
+        "platformChainId": "2tmrrBo1Lgt1mzzvPSFt73kkQKFas5d1AP88tv9cicwoFp8BSn",
+        "isL1": true,
+        "conversionID": "2GAQEh1ggpDqXaR5ird2FHwKuYbFKnvrxxK28hmpA7U6BDjciV",
+        "managerChainID": "2tmrrBo1Lgt1mzzvPSFt73kkQKFas5d1AP88tv9cicwoFp8BSn",
+        "managerAddress": "0x46d5a1b62095ce9497c6cc7ab1bdb8a09d7e3c36",
+        "controlKeys": [
+          "P-avax1pcaxpgflxxus0rxc2fnch4yjh2cze8t3macl70",
+          "P-avax1yqc66ar59xudvgjt0k9y8xqzxu7x4798wjvc9w",
+          "P-avax1x5crhu8d9lsmsc26snpn4ct43tcchhynrh4snd",
+          "P-avax1j0a0twmcaxtgt6lfdgyg93qk5and33vuaekshg",
+          "P-avax159whn4fjxs2ftr47pfsxez8cjdr5z28zdjse7h",
+          "P-avax15tfw00nsrvyfygdk80s9y9gptk0x7xrlszp2dw",
+          "P-avax1ck8x8ahs9taxmfpnz4arlm5kxwp2mxhlphv5dg"
+        ],
+        "threshold": "4"
+      },
+      "validators": {
+        "count": 218,
+        "totalWeight": 45999058540,
+        "top1WeightPct": 19.6,
+        "nakamoto33": 2,
+        "nakamoto67": 5,
+        "minRunwayDays": 0.0,
+        "quorumHaltRunwayDays": 255.1,
+        "lowRunwayCount30d": 207,
+        "deactivationMaxControlPct": 99.0,
+        "deactivationController": "1-of-1:P-avax1x5crhu8d9lsmsc26snpn4ct43tcchhynrh4snd",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/beam/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x46d5a1b62095ce9497c6cc7ab1bdb8a09d7e3c36",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2GAQEh1ggpDq...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "PASS",
+          "evidence": "218 active validators on P-Chain",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "5 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "255 days until >=33.4% weight runs out of P-Chain AVAX (min val: 0d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax1x5crhu8d9lsmsc26snpn4ct43tcchhynrh4snd) can deactivate 99.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x46d5a1b62095ce9497c6cc7ab1bdb8a09d7e3c36 on chain 2tmrrBo1Lg... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 62,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 2
+    },
+    {
+      "chainName": "Orange",
+      "chainId": "1510",
+      "explorerUrl": "https://explorer.avax.network/orange",
+      "description": "Orange L1 is The Creator Network. Purpose-built for AI-native creators, Orange provides the tools to turn AI-assisted and vibe coded ideas into live products, backed by on-chain rewards and an active ",
+      "pchain": {
+        "subnetId": "4onzNay6p7oru7GfZLCMrXhxvUqtmoC4vz8r8ev9e7r2C5wju",
+        "platformChainId": "AowVWzuCAyLrTPSLHHaHeMJSdxRhhWbvmEuXncPnKv1hT5wf4",
+        "isL1": true,
+        "conversionID": "2c12jw9PRhndtQDy3a6nV9mk8UQcEA4L9KQFQtq4btGNtvq8xR",
+        "managerChainID": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+        "managerAddress": "0x37cbdf565db61f6e908677a4f7a7ac9659aa5994",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 124.3,
+        "quorumHaltRunwayDays": 124.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/orange/mainnet/rpc",
+        "rpcReachable": true,
+        "blockNumber": 6968451,
+        "warpEnabled": true,
+        "warpBlockchainID": "0x1645f1bf55ff8e01cf81ce29e7f096638751272fe4175a727e98870238aacf41",
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x37cbdf565db61f6e908677a4f7a7ac9659aa5994",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2c12jw9PRhnd...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "124 days until >=33.4% weight runs out of P-Chain AVAX (min val: 124d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x37cbdf565db61f6e908677a4f7a7ac9659aa5994 on chain 2q9e4r6Mu3... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "WARN",
+          "evidence": "Warp precompile active; canonical TeleporterMessenger not detected",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "PASS",
+          "evidence": "Static fee/reward config (no mutable FeeManager/RewardManager active)",
+          "weight": 10
+        }
+      ],
+      "score": 62,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 4
+    },
+    {
+      "chainName": "Innovo Markets Mainnet L1",
+      "chainId": "10036",
+      "explorerUrl": "https://subnets.avax.network/innovo",
+      "description": "Innovo Markets Network powering markets.",
+      "pchain": {
+        "subnetId": "oerPWBbtbe13eWbo3AegYUrHuSETeTwyNy7szoHJJ1QQBL9nu",
+        "platformChainId": "vFHT9J4F6PhqCTMmqkKKUKW3yfsjd6tNvhmcK4MkFa3Pmnnqe",
+        "isL1": true,
+        "conversionID": "CqzN8meUyrR3pqtc8LVjJ8y3jBVcEVhaviYD4CxmkmeQPskB2",
+        "managerChainID": "vFHT9J4F6PhqCTMmqkKKUKW3yfsjd6tNvhmcK4MkFa3Pmnnqe",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax1w8x5etkgdrwef3yhhd48g9pt9u970q9txkjt0e",
+          "P-avax148zm0kdwl2uzwlyst60uqwawhfks4qwgsf7rj3",
+          "P-avax1akpmjtnp2vsexedapyh06ffksvjpxm9x4s5pck"
+        ],
+        "threshold": "2"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 101.3,
+        "quorumHaltRunwayDays": 101.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/innovo/mainnet/rpc",
+        "rpcReachable": true,
+        "blockNumber": 2148,
+        "warpEnabled": true,
+        "warpBlockchainID": "0x78e6f48866058bb35e609786d148f4e979ea9f4dcef603517e00f0ddf44490b5",
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": true
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": "0xdd04531aab19c7394772f5781c26820d7d0f123a",
+          "kind": "EOA",
+          "detail": "Single Externally Owned Account"
+        },
+        "proxyAdmin": {
+          "address": "0xc0ffee1234567890abcdef1234567890abcdef34",
+          "kind": "CONTRACT_OWNED",
+          "subOwner": "0xdd04531aab19c7394772f5781c26820d7d0f123a",
+          "detail": "Contract (owner 0xdd04531a...)"
+        },
+        "implementation": "0x0c0deba5e0000000000000000000000000000000"
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID CqzN8meUyrR3...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "101 days until >=33.4% weight runs out of P-Chain AVAX (min val: 101d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "CRITICAL",
+          "evidence": "Single EOA (0xdd04531a...) controls ValidatorManager / ProxyAdmin",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "PASS",
+          "evidence": "Warp precompile active + canonical TeleporterMessenger deployed",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "PASS",
+          "evidence": "Static fee/reward config (no mutable FeeManager/RewardManager active)",
+          "weight": 10
+        }
+      ],
+      "score": 60,
+      "grade": "C",
+      "criticalCount": 2,
+      "warnCount": 3
+    },
+    {
+      "chainName": "PLAYA3ULL GAMES L1",
+      "chainId": "3011",
+      "explorerUrl": "https://subnets.avax.network/playa3ull",
+      "description": "PLAYA3ULL GAMES is inspired by gamers and funded by our community. Gaming is changing from being an all consuming time-sink into a brand new asset class! It's time to lock and load!",
+      "pchain": {
+        "subnetId": "2wLe8Ma7YcUmxMJ57JVWETMSHz1mjXmJc5gmssvKm3Pw8GkcFq",
+        "platformChainId": "k2SFEZ2MZr9UGXiycnA1DdaLqZTKDaHK7WUXVLhJk5F9DD8r1",
+        "isL1": true,
+        "conversionID": "2Pg6fdEkJtUc6g3jpMuUz2imt19d58SuGdyKnEeayvcFQSJRoy",
+        "managerChainID": "k2SFEZ2MZr9UGXiycnA1DdaLqZTKDaHK7WUXVLhJk5F9DD8r1",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax18v466np96sw7gtfj3599m4rfjr55ddtp5l884j"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 130.3,
+        "quorumHaltRunwayDays": 130.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/playa3ull/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2Pg6fdEkJtUc...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "130 days until >=33.4% weight runs out of P-Chain AVAX (min val: 130d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain k2SFEZ2MZr... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "even",
+      "chainId": "33345",
+      "explorerUrl": "https://subnets.avax.network/even",
+      "description": "",
+      "pchain": {
+        "subnetId": "VsxF67NQTACc2fLQL9fD3F8LzJ5eezcSGFNitGsk7VxKbPwcD",
+        "platformChainId": "2YnwDMW9shSuV6nuYpAhm3DE2KvYJP2GFDvUde6XG8jE5gxvpL",
+        "isL1": true,
+        "conversionID": "ZTvuHN11mxng53JThgJWmg61qz9me2HaGtMBdpQpQ3UNaReu5",
+        "managerChainID": "2YnwDMW9shSuV6nuYpAhm3DE2KvYJP2GFDvUde6XG8jE5gxvpL",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 141.3,
+        "quorumHaltRunwayDays": 141.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/even/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID ZTvuHN11mxng...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "141 days until >=33.4% weight runs out of P-Chain AVAX (min val: 141d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain 2YnwDMW9sh... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "The Grotto",
+      "chainId": "36463",
+      "explorerUrl": "https://explorer.avax.network/thegrotto",
+      "description": "The Grotto is a Layer 1 blockchain and application suite tailored to the creative underground. Developed by The City, LLC and set within the surreal and dystopian universe of Analog Distortions, The G",
+      "pchain": {
+        "subnetId": "2qZWoi4PSG69vdYAQ9otTxMGmRh8YgAXEsm4HMbZZkMamibU76",
+        "platformChainId": "axF6i526AKGeduJeA6PQ8ewGQhtLoy2VFgxR9fknWnpf8iiFD",
+        "isL1": true,
+        "conversionID": "b5ntWkU9E96xT4fcujYpFU5UYQMqpS2z6GCXhwzZAiQbXksP3",
+        "managerChainID": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+        "managerAddress": "0x672e3312267d4b386fbb34b3f03755dbfb2fa46e",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 94.3,
+        "quorumHaltRunwayDays": 94.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/thegrotto/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x672e3312267d4b386fbb34b3f03755dbfb2fa46e",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID b5ntWkU9E96x...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "94 days until >=33.4% weight runs out of P-Chain AVAX (min val: 94d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x672e3312267d4b386fbb34b3f03755dbfb2fa46e on chain 2q9e4r6Mu3... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "Blaze",
+      "chainId": "46975",
+      "explorerUrl": "https://subnets.avax.network/blaze",
+      "description": "",
+      "pchain": {
+        "subnetId": "j6HXQWdpRhX7yHMWLehUyYDjypHa455vP5tuiXZ81nkPgveFV",
+        "platformChainId": "2SfshBPqRJexmqdWBY2xYSTq2Rp2dDisuax7nQB6GyNqPjSWWY",
+        "isL1": true,
+        "conversionID": "2MCeUpMjMjKoqK1jXmYb6Tjg6kdwPs6t8hwGVwtLZP8BKfVotR",
+        "managerChainID": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+        "managerAddress": "0x6db0954c10bbede03f3e1a4fa32794728a888a78",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 103.3,
+        "quorumHaltRunwayDays": 103.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/blaze/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x6db0954c10bbede03f3e1a4fa32794728a888a78",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2MCeUpMjMjKo...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "103 days until >=33.4% weight runs out of P-Chain AVAX (min val: 103d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x6db0954c10bbede03f3e1a4fa32794728a888a78 on chain 2q9e4r6Mu3... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "Elysium",
+      "chainId": "5782",
+      "explorerUrl": "https://explorer.avax.network/elysium",
+      "description": "",
+      "pchain": {
+        "subnetId": "Fm9kzjy6nPnNrVojWNhxDFCUc7W6iLJEsqFFpq5sWCWqezMNA",
+        "platformChainId": "3jVp8Ee4CarD5Sua3qDPwNGNRCEetSSGToWcwzwkKeHbbChcL",
+        "isL1": true,
+        "conversionID": "2qYrZJ9GTNNeGQP8GjXo9joMMKsf4o52qmYvAzWZ9cN1ZA5wSB",
+        "managerChainID": "3jVp8Ee4CarD5Sua3qDPwNGNRCEetSSGToWcwzwkKeHbbChcL",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 175.3,
+        "quorumHaltRunwayDays": 175.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/elysium/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2qYrZJ9GTNNe...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "175 days until >=33.4% weight runs out of P-Chain AVAX (min val: 175d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain 3jVp8Ee4Ca... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "Loyal",
+      "chainId": "72379",
+      "explorerUrl": "https://explorer.avax.network/loyal",
+      "description": "",
+      "pchain": {
+        "subnetId": "fZu9D9Ldxq9svbgRNdycWCSbLyEZLmTfKNxEnSqF3UXQztHP7",
+        "platformChainId": "2rpeyPqn1Th7WsebmecpHgQEvFHWq3vzrcRi9vKgMc32rTjUKX",
+        "isL1": true,
+        "conversionID": "PKEo9KtcvdVKtotnr7pgPnZfiCzPJRuQMCMg8NA2bfNU64osw",
+        "managerChainID": "2rpeyPqn1Th7WsebmecpHgQEvFHWq3vzrcRi9vKgMc32rTjUKX",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 150.3,
+        "quorumHaltRunwayDays": 150.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/loyal/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID PKEo9KtcvdVK...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "150 days until >=33.4% weight runs out of P-Chain AVAX (min val: 150d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain 2rpeyPqn1T... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "Hashfire",
+      "chainId": "7272",
+      "explorerUrl": "https://explorer.avax.network/hashfire",
+      "description": "",
+      "pchain": {
+        "subnetId": "2LwJgsZLT52eAaxLTMLtBQeiUnEZuMibCqpAzJSQWHvRPs1iWN",
+        "platformChainId": "2vcBHFK7jiv74dyYeUCUiCsKy2jbWx6xEQzNfQPiLmYidBaDfX",
+        "isL1": true,
+        "conversionID": "cjahpGEQPEVD6Y6sD85hfe9kJwd5L13nyqPahmyHznP13tj5M",
+        "managerChainID": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+        "managerAddress": "0x151d7975499157903e1788a376433f9f505532f1",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 157.3,
+        "quorumHaltRunwayDays": 157.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/hashfire/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x151d7975499157903e1788a376433f9f505532f1",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID cjahpGEQPEVD...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "157 days until >=33.4% weight runs out of P-Chain AVAX (min val: 157d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x151d7975499157903e1788a376433f9f505532f1 on chain 2q9e4r6Mu3... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "tomatochain",
+      "chainId": "77294",
+      "explorerUrl": "https://explorer.avax.network/ttchain",
+      "description": "",
+      "pchain": {
+        "subnetId": "LdAcdLzdbEAuPjivWf9HzhBZiztq31xbhGE21xTUqA1YP7LGH",
+        "platformChainId": "2PXzkiiy7zhXsPBDkhW2kwMvjeHk8kDXKbv5A6G3SjroMVxfkT",
+        "isL1": true,
+        "conversionID": "2X3xcR1qRP6qSBBe5FNiFrtUWf5BURAySqtrPhNPihQUdtEPRm",
+        "managerChainID": "2PXzkiiy7zhXsPBDkhW2kwMvjeHk8kDXKbv5A6G3SjroMVxfkT",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 157.3,
+        "quorumHaltRunwayDays": 157.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/ttchain/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2X3xcR1qRP6q...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "157 days until >=33.4% weight runs out of P-Chain AVAX (min val: 157d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain 2PXzkiiy7z... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "TITAN L1",
+      "chainId": "84358",
+      "explorerUrl": "https://subnets.avax.network/titan",
+      "description": "",
+      "pchain": {
+        "subnetId": "2LbGgyVZE5aMMYPp3h1F2MkKbjefR51nSZWaZzarDZf8GThCcX",
+        "platformChainId": "24gRTyzFmXUPebVwzQHuwU6RFeKHHDxRftRVaSAe7MHRXWxZ4S",
+        "isL1": true,
+        "conversionID": "2MnjY2ucd214f7kwjjM835SbWn16kyNREryszxi7duXXd2nHZL",
+        "managerChainID": "2q9e4r6Mu3U68nU1fYjgbR6JvwrRx36CohpAX5UQxse55x1Q5",
+        "managerAddress": "0x842c38ec68755b493cad10125f6305472c25b80d",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 111.3,
+        "quorumHaltRunwayDays": 111.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/titan/mainnet/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP failed after 2 retries: HTTP Error 429: Too Many Requests"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x842c38ec68755b493cad10125f6305472c25b80d",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 2MnjY2ucd214...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "111 days until >=33.4% weight runs out of P-Chain AVAX (min val: 111d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x842c38ec68755b493cad10125f6305472c25b80d on chain 2q9e4r6Mu3... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 57,
+      "grade": "C",
+      "criticalCount": 1,
+      "warnCount": 3
+    },
+    {
+      "chainName": "Turing Chain",
+      "chainId": "120623",
+      "explorerUrl": "https://explorer.avax.network/turing",
+      "description": "",
+      "pchain": {
+        "subnetId": "24m4U5hnspQH4x5ZkNs9ZCeJ4P2cG57SbHRznPPNbgYWUyuBig",
+        "platformChainId": "p3eNXxT7Myp9jLrRZvj4rzTHDQMvQVJsYLknWhcXgqSU3Dwdi",
+        "isL1": true,
+        "conversionID": "25LdrkSK8WCTEr7L85tTbveUpQydmdgxww6dLg89kd1E3LepVs",
+        "managerChainID": "p3eNXxT7Myp9jLrRZvj4rzTHDQMvQVJsYLknWhcXgqSU3Dwdi",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 98.3,
+        "quorumHaltRunwayDays": 98.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/turing/mainnet/rpc",
+        "rpcReachable": true,
+        "blockNumber": 139456,
+        "warpEnabled": true,
+        "warpBlockchainID": "0x6ad2a12adcdfebfda9b1e2534db12b48827912bcdc5029c249eebadba253f696",
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": "0x0384a40ddbd77e64b6d1e7700b746c67d964bfc5",
+          "kind": "EOA",
+          "detail": "Single Externally Owned Account"
+        },
+        "proxyAdmin": {
+          "address": "0xc0ffee1234567890abcdef1234567890abcdef34",
+          "kind": "CONTRACT_OWNED",
+          "subOwner": "0x0384a40ddbd77e64b6d1e7700b746c67d964bfc5",
+          "detail": "Contract (owner 0x0384a40d...)"
+        },
+        "implementation": "0x0c0deba5e0000000000000000000000000000000"
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 25LdrkSK8WCT...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "98 days until >=33.4% weight runs out of P-Chain AVAX (min val: 98d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "CRITICAL",
+          "evidence": "Single EOA (0x0384a40d...) controls ValidatorManager / ProxyAdmin",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "WARN",
+          "evidence": "Warp precompile active; canonical TeleporterMessenger not detected",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "PASS",
+          "evidence": "Static fee/reward config (no mutable FeeManager/RewardManager active)",
+          "weight": 10
+        }
+      ],
+      "score": 56,
+      "grade": "C",
+      "criticalCount": 2,
+      "warnCount": 4
+    },
+    {
+      "chainName": "north-investments",
+      "chainId": "122225",
+      "explorerUrl": "https://explorer.avax.network/north",
+      "description": "",
+      "pchain": {
+        "subnetId": "3RGWTpWdyveMRv9o9tGhhGsZpVdmZVMvvxZMTXTbaRHYhxA2y",
+        "platformChainId": "289ecuoAnBmyZupLLN9DZWxCAFau8TSUh9YkkGwBYCAxxfByJw",
+        "isL1": true,
+        "conversionID": "GM3wY4BbuTRvyq6E5M66ya5Whtn8b6H6DLX5R75aBmXYULiRH",
+        "managerChainID": "289ecuoAnBmyZupLLN9DZWxCAFau8TSUh9YkkGwBYCAxxfByJw",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 107.3,
+        "quorumHaltRunwayDays": 107.3,
+        "lowRunwayCount30d": 0,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://subnets.avax.network/north/mainnet/rpc",
+        "rpcReachable": true,
+        "blockNumber": 22718,
+        "warpEnabled": true,
+        "warpBlockchainID": "0x93edd51b1ad4aba594ecd5ae4516d984a88372bba5252dde45c1f8094e27b54c",
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": "0x457fe7aa065d0f8416311d1826ab2c18a8b85988",
+          "kind": "EOA",
+          "detail": "Single Externally Owned Account"
+        },
+        "proxyAdmin": {
+          "address": "0xc0ffee1234567890abcdef1234567890abcdef34",
+          "kind": "CONTRACT_OWNED",
+          "subOwner": "0x457fe7aa065d0f8416311d1826ab2c18a8b85988",
+          "detail": "Contract (owner 0x457fe7aa...)"
+        },
+        "implementation": "0x0c0deba5e0000000000000000000000000000000"
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID GM3wY4BbuTRv...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "PASS",
+          "evidence": "107 days until >=33.4% weight runs out of P-Chain AVAX (min val: 107d)",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "CRITICAL",
+          "evidence": "Single EOA (0x457fe7aa...) controls ValidatorManager / ProxyAdmin",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "WARN",
+          "evidence": "Warp precompile active; canonical TeleporterMessenger not detected",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "PASS",
+          "evidence": "Static fee/reward config (no mutable FeeManager/RewardManager active)",
+          "weight": 10
+        }
+      ],
+      "score": 56,
+      "grade": "C",
+      "criticalCount": 2,
+      "warnCount": 4
+    },
+    {
+      "chainName": "UPTN",
+      "chainId": "6119",
+      "explorerUrl": "http://explorer.uptn.io/",
+      "description": "UPTN is a Web3.0 Platform where various real world business and lifestyle services can integrate into. We envision UPTN as a tool to enable mass adoption, a gateway platform into Web3.0, and also supp",
+      "pchain": {
+        "subnetId": "yDxaSh2hoVxQKRHmacV1xFpuSgHf6Q6cCMu4v3GoLQnqQWk6L",
+        "platformChainId": "2tsFdSeemtqK9vaPgjPrcwvKFKPw1T6PHufaZ26tKbAFSkXPTE",
+        "isL1": true,
+        "conversionID": "8en8ejqToNJrpkTRF3BoWY9maMJkJH3LFi8Kedd53qyLzKWjY",
+        "managerChainID": "2tsFdSeemtqK9vaPgjPrcwvKFKPw1T6PHufaZ26tKbAFSkXPTE",
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "controlKeys": [
+          "P-avax1xt7j7jcmmtwn6pl637u5d45zl8hmzpgmr4sjy7"
+        ],
+        "threshold": "1"
+      },
+      "validators": {
+        "count": 5,
+        "totalWeight": 500,
+        "top1WeightPct": 20.0,
+        "nakamoto33": 2,
+        "nakamoto67": 4,
+        "minRunwayDays": 0.0,
+        "quorumHaltRunwayDays": 0.0,
+        "lowRunwayCount30d": 5,
+        "deactivationMaxControlPct": 100.0,
+        "deactivationController": "1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d",
+        "deactivationSingleKeyHalt": true
+      },
+      "evm": {
+        "rpcUrl": "https://glacier-api.avax.network/v1/ext/bc/6119/rpc",
+        "rpcReachable": false,
+        "blockNumber": null,
+        "warpEnabled": false,
+        "warpBlockchainID": null,
+        "feeManagerActive": false,
+        "rewardManagerActive": false,
+        "rewardAddress": null,
+        "teleporterDeployed": false,
+        "error": "HTTP Error 404: Not Found"
+      },
+      "validatorManagerGov": {
+        "managerAddress": "0x0feedc0de0000000000000000000000000000000",
+        "owner": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "proxyAdmin": {
+          "address": null,
+          "kind": "UNKNOWN",
+          "detail": "Not probed"
+        },
+        "implementation": null
+      },
+      "checks": [
+        {
+          "id": "P01",
+          "category": "Architecture",
+          "title": "ACP-77 Sovereign L1 Conversion",
+          "status": "PASS",
+          "evidence": "Converted L1 (conversionID 8en8ejqToNJr...)",
+          "weight": 8
+        },
+        {
+          "id": "V01",
+          "category": "Validators",
+          "title": "Active Validator Set Size",
+          "status": "WARN",
+          "evidence": "5 active validators (small set; target >=10)",
+          "weight": 12
+        },
+        {
+          "id": "V02",
+          "category": "Validators",
+          "title": "Liveness Nakamoto Coefficient (>33.4%)",
+          "status": "WARN",
+          "evidence": "Only 2 validators control >=33.4% weight",
+          "weight": 12
+        },
+        {
+          "id": "V03",
+          "category": "ICM / Warp",
+          "title": "Warp Quorum Forgery Resistance (>=67%)",
+          "status": "WARN",
+          "evidence": "4 validators can meet 67% Warp quorum",
+          "weight": 12
+        },
+        {
+          "id": "E01",
+          "category": "ACP-77 Runway",
+          "title": "P-Chain Fee Quorum-Halt Runway",
+          "status": "CRITICAL",
+          "evidence": "Only 0.0 days until >=33.4% weight runs out of P-Chain AVAX \u00e2\u20ac\u201d imminent halt risk",
+          "weight": 14
+        },
+        {
+          "id": "E02",
+          "category": "ACP-77 Runway",
+          "title": "DeactivationOwner Halt Concentration",
+          "status": "CRITICAL",
+          "evidence": "1-of-1 key (1-of-1:P-avax12pdvdwgvx8tzlxc0syvxuph9mp2yuxu9a0uc8d) can deactivate 100.0% weight (>=33.4% halt)",
+          "weight": 12
+        },
+        {
+          "id": "G01",
+          "category": "Governance",
+          "title": "ValidatorManager Owner / ProxyAdmin",
+          "status": "UNKNOWN",
+          "evidence": "Manager 0x0feedc0de0000000000000000000000000000000 on chain 2tsFdSeemt... not readable via this L1 RPC",
+          "weight": 12
+        },
+        {
+          "id": "I01",
+          "category": "ICM / Warp",
+          "title": "Warp Precompile & TeleporterMessenger",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable during scan",
+          "weight": 8
+        },
+        {
+          "id": "S01",
+          "category": "Precompiles",
+          "title": "FeeManager & RewardManager Surface",
+          "status": "UNKNOWN",
+          "evidence": "L1 EVM RPC unreachable",
+          "weight": 10
+        }
+      ],
+      "score": 43,
+      "grade": "D",
+      "criticalCount": 2,
+      "warnCount": 3
+    }
+  ]
+}
