@@ -199,8 +199,8 @@
       $("kpi-rpc").textContent = `${s.rpcReachableCount}/${s.totalChains} EVM RPC reachable`;
       $("kpi-l1s").textContent = s.acp77L1Count;
       $("kpi-deact").textContent = `${s.singleKeyDeactivationHaltCount}/${s.acp77L1Count}`;
-      $("kpi-crit").textContent = `${s.eoaValidatorManagerCount} EOA · ${s.totalCriticalFindings} crit`;
-      $("kpi-avg").textContent = `Avg safety score ${s.avgScore}/100`;
+      $("kpi-crit").textContent = s.totalCriticalFindings;
+      $("kpi-avg").textContent = `${s.eoaValidatorManagerCount} EOA managers · Avg ${s.avgScore}/100`;
       renderTable();
     } catch (err) {
       $("table-body").innerHTML = `<tr><td colspan="7" class="empty-row">Failed to load snapshot: ${esc(err.message)}</td></tr>`;
