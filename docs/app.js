@@ -14,60 +14,67 @@
       .replace(/"/g, "&quot;");
   }
 
-  function statusBadge(status, label) {
+  function statusTag(status, label) {
     const cls =
-      status === "PASS" ? "badge-pass" :
-      status === "WARN" ? "badge-warn" :
-      status === "CRITICAL" ? "badge-crit" : "badge-unknown";
-    return `<span class="badge ${cls}">${esc(label || status)}</span>`;
+      status === "PASS" ? "tag-pass" :
+      status === "WARN" ? "tag-warn" :
+      status === "CRITICAL" ? "tag-crit" : "tag-unk";
+    return `<span class="tag ${cls}">${esc(label || status)}</span>`;
   }
 
   function formatRunway(chain) {
     const v = chain.validators;
-    if (!chain.pchain.isL1) return `<span class="badge badge-unknown">Legacy</span>`;
-    if (v.quorumHaltRunwayDays == null) return `<span class="badge badge-unknown">UNKNOWN</span>`;
+    if (!chain.pchain.isL1) return `<span class="tag tag-unk">Legacy</span>`;
+    if (v.quorumHaltRunwayDays == null) return `<span class="tag tag-unk">UNKNOWN</span>`;
     const d = Math.round(v.quorumHaltRunwayDays);
-    const cls = d < 30 ? "badge-crit" : d < 90 ? "badge-warn" : "badge-pass";
-    return `<span class="badge ${cls}">${d}d halt</span><div class="chain-meta">min ${Math.round(v.minRunwayDays)}d</div>`;
+    const cls = d < 30 ? "tag-crit" : d < 90 ? "tag-warn" : "tag-pass";
+    return `<span class="tag ${cls}">${d}d halt</span><div class="chain-meta">min ${Math.round(v.minRunwayDays)}d</div>`;
   }
 
   function formatDeact(chain) {
     const v = chain.validators;
-    if (!chain.pchain.isL1) return `<span class="badge badge-unknown">N/A</span>`;
-    if (v.deactivationMaxControlPct == null) return `<span class="badge badge-unknown">UNKNOWN</span>`;
+    if (!chain.pchain.isL1) return `<span class="tag tag-unk">N/A</span>`;
+    if (v.deactivationMaxControlPct == null) return `<span class="tag tag-unk">UNKNOWN</span>`;
     if (v.deactivationSingleKeyHalt) {
-      return `<span class="badge badge-crit">1-of-1 (${v.deactivationMaxControlPct}%)</span>`;
+      return `<span class="tag tag-crit">1-of-1 (${v.deactivationMaxControlPct}%)</span>`;
     }
     if (v.deactivationMaxControlPct >= 33.4) {
-      return `<span class="badge badge-warn">Multi (${v.deactivationMaxControlPct}%)</span>`;
+      return `<span class="tag tag-warn">Multi (${v.deactivationMaxControlPct}%)</span>`;
     }
-    return `<span class="badge badge-pass">Safe (${v.deactivationMaxControlPct}%)</span>`;
+    return `<span class="tag tag-pass">Safe (${v.deactivationMaxControlPct}%)</span>`;
   }
 
   function formatGov(chain) {
-    if (!chain.pchain.isL1) return `<span class="badge badge-warn">P-Chain Keys</span>`;
+    if (!chain.pchain.isL1) return `<span class="tag tag-warn">P-Chain Keys</span>`;
     const o = chain.validatorManagerGov.owner || {};
     const a = chain.validatorManagerGov.proxyAdmin || {};
     const primary = o.kind && o.kind !== "UNKNOWN" ? o : a;
     if (!primary.kind || primary.kind === "UNKNOWN") {
-      return `<span class="badge badge-unknown">UNKNOWN</span>`;
+      return `<span class="tag tag-unk">UNKNOWN</span>`;
     }
-    if (primary.kind === "EOA") return `<span class="badge badge-crit">EOA</span>`;
-    if (primary.kind === "SAFE_MULTISIG") return `<span class="badge badge-pass">Safe ${primary.threshold}/${primary.ownersCount}</span>`;
-    if (primary.kind === "TIMELOCK") return `<span class="badge badge-pass">Timelock</span>`;
-    return `<span class="badge badge-warn">Contract</span>`;
+    if (primary.kind === "EOA") return `<span class="tag tag-crit">EOA</span>`;
+    if (primary.kind === "SAFE_MULTISIG") return `<span class="tag tag-pass">Safe ${primary.threshold}/${primary.ownersCount}</span>`;
+    if (primary.kind === "TIMELOCK") return `<span class="tag tag-pass">Timelock</span>`;
+    return `<span class="tag tag-warn">Contract</span>`;
   }
 
   function formatPrecompiles(chain) {
     const e = chain.evm;
-    if (!e.rpcReachable) return `<span class="badge badge-unknown">RPC Offline</span>`;
+    if (!e.rpcReachable) return `<span class="tag tag-unk">RPC Offline</span>`;
     const pills = [];
-    if (e.warpEnabled) pills.push(`<span class="badge badge-pass">Warp</span>`);
-    if (e.teleporterDeployed) pills.push(`<span class="badge badge-pass">ICM</span>`);
-    if (e.feeManagerActive) pills.push(`<span class="badge badge-warn">FeeMgr</span>`);
-    if (e.rewardManagerActive) pills.push(`<span class="badge badge-warn">RewardMgr</span>`);
-    if (!pills.length) pills.push(`<span class="badge badge-unknown">Minimal</span>`);
+    if (e.warpEnabled) pills.push(`<span class="tag tag-pass">Warp</span>`);
+    if (e.teleporterDeployed) pills.push(`<span class="tag tag-pass">ICM</span>`);
+    if (e.feeManagerActive) pills.push(`<span class="tag tag-warn">FeeMgr</span>`);
+    if (e.rewardManagerActive) pills.push(`<span class="tag tag-warn">RewardMgr</span>`);
+    if (!pills.length) pills.push(`<span class="tag tag-unk">Minimal</span>`);
     return `<div class="pill-list">${pills.join("")}</div>`;
+  }
+
+  function setFilterUI(filterName) {
+    activeFilter = filterName;
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-filter") === filterName);
+    });
   }
 
   function renderTable() {
@@ -112,10 +119,7 @@
           <tr data-chain="${esc(c.chainId)}">
             <td>
               <span class="chain-name">${esc(c.chainName)}</span>
-              <span class="chain-meta">
-                <span>ID ${esc(c.chainId)}</span>
-                <span>${c.pchain.isL1 ? "ACP-77 L1" : "Legacy Subnet"}</span>
-              </span>
+              <span class="chain-meta">ID ${esc(c.chainId)} · ${c.pchain.isL1 ? "ACP-77 L1" : "Legacy"}</span>
             </td>
             <td>
               <div class="grade-box">
@@ -146,6 +150,7 @@
   }
 
   function openDrawer(c) {
+    const dlg = $("report-dialog");
     $("drawer-sub").textContent = `CHAIN ID ${c.chainId} · ${c.pchain.isL1 ? "ACP-77 SOVEREIGN L1" : "LEGACY SUBNET"}`;
     $("drawer-title").textContent = c.chainName;
 
@@ -159,7 +164,7 @@
         <div class="check-item">
           <div class="check-top">
             <span class="check-title"><span class="mono">[${esc(chk.id)}]</span> ${esc(chk.title)}</span>
-            ${statusBadge(chk.status)}
+            ${statusTag(chk.status)}
           </div>
           <div class="check-ev">${esc(chk.evidence)}</div>
         </div>
@@ -177,15 +182,12 @@
         <div class="kv-box"><span class="k">LATEST BLOCK PROBED</span><span class="v">${c.evm.blockNumber != null ? "#" + c.evm.blockNumber.toLocaleString() : "RPC Offline"}</span></div>
       </div>
       <div>
-        <p class="eyebrow" style="margin-bottom:8px">DETERMINISTIC AUDIT CHECKS (${c.checks.length})</p>
+        <p class="drawer-section-label">DETERMINISTIC AUDIT CHECKS (${c.checks.length})</p>
         <div class="check-list">${checksHtml}</div>
       </div>
     `;
-    $("drawer-backdrop").hidden = false;
-  }
-
-  function closeDrawer() {
-    $("drawer-backdrop").hidden = true;
+    dlg.showModal();
+    $("drawer-body").scrollTop = 0;
   }
 
   async function init() {
@@ -194,13 +196,18 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       reportData = await res.json();
       const s = reportData.summary;
-      $("meta-timestamp").textContent = reportData.generatedAtUtc;
-      $("kpi-total").textContent = s.totalChains;
-      $("kpi-rpc").textContent = `${s.rpcReachableCount}/${s.totalChains} EVM RPC reachable`;
-      $("kpi-l1s").textContent = s.acp77L1Count;
-      $("kpi-deact").textContent = `${s.singleKeyDeactivationHaltCount}/${s.acp77L1Count}`;
-      $("kpi-crit").textContent = s.totalCriticalFindings;
-      $("kpi-avg").textContent = `${s.eoaValidatorManagerCount} EOA managers · Avg ${s.avgScore}/100`;
+      const icmCount = reportData.chains.filter((c) => c.evm.teleporterDeployed).length;
+
+      $("rail-total").textContent = `${s.totalChains} (${s.rpcReachableCount} RPC)`;
+      $("rail-l1s").textContent = s.acp77L1Count;
+      $("rail-crit").textContent = s.totalCriticalFindings;
+      $("rail-ts").textContent = reportData.generatedAtUtc.replace("T", " ").replace("Z", " UTC");
+
+      $("f-deact").textContent = `${s.singleKeyDeactivationHaltCount}/${s.acp77L1Count}`;
+      $("f-eoa").textContent = `${s.eoaValidatorManagerCount}/${s.rpcReachableCount}`;
+      $("f-runway").textContent = `${s.lowRunwayQuorumCount} <30d`;
+      $("f-icm").textContent = `${icmCount}/${s.rpcReachableCount} ICM`;
+
       renderTable();
     } catch (err) {
       $("table-body").innerHTML = `<tr><td colspan="7" class="empty-row">Failed to load snapshot: ${esc(err.message)}</td></tr>`;
@@ -209,10 +216,23 @@
 
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeFilter = btn.getAttribute("data-filter");
+      setFilterUI(btn.getAttribute("data-filter"));
       renderTable();
+    });
+  });
+
+  document.querySelectorAll("[data-jump-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-jump-filter");
+      if (target === "runway") {
+        setFilterUI("all");
+        sortBy = "runway";
+        $("sort-select").value = "runway";
+      } else {
+        setFilterUI(target);
+      }
+      renderTable();
+      $("leaderboard").scrollIntoView({ behavior: "smooth" });
     });
   });
 
@@ -226,12 +246,10 @@
     renderTable();
   });
 
-  $("drawer-close").addEventListener("click", closeDrawer);
-  $("drawer-backdrop").addEventListener("click", (e) => {
-    if (e.target === $("drawer-backdrop")) closeDrawer();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeDrawer();
+  const dlg = $("report-dialog");
+  $("drawer-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg) dlg.close();
   });
 
   init();

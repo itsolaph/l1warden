@@ -3,175 +3,217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L1Warden — Avalanche L1 Security &amp; Governance Observatory</title>
-  <meta name="description" content="Deterministic public safety report cards for Avalanche L1s: ACP-77 P-Chain fee runway, deactivation-owner halt concentration, ValidatorManager governance, stateful precompiles, and ICM/Warp posture." />
+  <title>L1Warden — Avalanche L1 Security Observatory</title>
+  <meta name="description" content="Verifiable public safety report cards for every Avalanche L1: ACP-77 P-Chain fee runway, deactivation-owner halt risk, ValidatorManager governance, stateful precompiles, and ICM/Warp posture." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">L1Warden</span>
-        <span class="brand-tag">AVALANCHE L1 OBSERVATORY</span>
-      </div>
+      <a class="brand" href="#">L1Warden</a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#findings">Findings</a>
         <a href="#leaderboard">Leaderboard</a>
         <a href="#methodology">Methodology</a>
-        <a href="https://github.com/itsolaph/l1warden" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+        <a class="nav-cta" href="https://github.com/itsolaph/l1warden" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main>
+    <!-- Full-bleed stark #000000 Hero (Tri.wi architecture) -->
     <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">OPEN-SOURCE PUBLIC GOOD · DETERMINISTIC P-CHAIN + EVM AUDIT</p>
-        <h1>Public safety report cards for every Avalanche L1.</h1>
-        <p class="lede">
-          Independently verifies ACP-77 P-Chain validator fee runway, single-key deactivation halt concentration,
-          <code>ValidatorManager</code> governance custody, <code>0x0200…</code> stateful precompiles, and Warp/Teleporter ICM posture — reproducible in one command.
-        </p>
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-monolith.jpg" alt="" loading="eager" decoding="async" />
       </div>
-      <div class="hero-meta">
-        <div class="meta-row">
-          <span class="meta-label">SNAPSHOT (UTC)</span>
-          <span class="meta-val mono" id="meta-timestamp">Loading…</span>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Verifiable safety for every Avalanche L1.</h1>
+          <p class="hero-lede">
+            Deterministic P-Chain and EVM audits measuring ACP-77 validator fee runway, single-key deactivation halt risk,
+            <code>ValidatorManager</code> custody, and ICM/Warp posture.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#leaderboard">Inspect Leaderboard</a>
+            <a class="btn btn-outline" href="#methodology">Run CLI Locally</a>
+          </div>
         </div>
-        <div class="meta-row">
-          <span class="meta-label">ACP-77 FEE FLOOR</span>
-          <span class="meta-val mono">512 nAVAX/s (~1.33 AVAX/mo)</span>
-        </div>
-        <div class="meta-row">
-          <span class="meta-label">REPRODUCE LOCALLY</span>
-          <code class="meta-cmd">python3 scanner/l1warden.py</code>
+      </div>
+
+      <div class="hero-rail">
+        <div class="container hero-rail-grid">
+          <div class="rail-item">
+            <span class="rail-k">MAINNET L1S AUDITED</span>
+            <span class="rail-v mono" id="rail-total">—</span>
+          </div>
+          <div class="rail-item">
+            <span class="rail-k">ACP-77 SOVEREIGN L1S</span>
+            <span class="rail-v mono" id="rail-l1s">—</span>
+          </div>
+          <div class="rail-item">
+            <span class="rail-k">CRITICAL FINDINGS</span>
+            <span class="rail-v mono" id="rail-crit">—</span>
+          </div>
+          <div class="rail-item">
+            <span class="rail-k">SNAPSHOT (UTC)</span>
+            <span class="rail-v mono" id="rail-ts">Loading…</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="kpi-grid" aria-label="Ecosystem summary">
-      <div class="kpi-cell">
-        <span class="kpi-label">MAINNET L1S AUDITED</span>
-        <span class="kpi-value mono" id="kpi-total">—</span>
-        <span class="kpi-sub" id="kpi-rpc">— RPC reachable</span>
+    <!-- Continuous 1px #CCCCCC Architectural Split Grid (01.–04.) -->
+    <section id="findings" class="findings-band" aria-label="Key mainnet findings">
+      <div class="findings-header container">
+        <h2>Live Mainnet Posture</h2>
+        <p class="muted-note" id="findings-sub">Reproduced directly from Avalanche P-Chain &amp; public L1 EVM RPCs.</p>
       </div>
-      <div class="kpi-cell">
-        <span class="kpi-label">ACP-77 SOVEREIGN L1S</span>
-        <span class="kpi-value mono" id="kpi-l1s">—</span>
-        <span class="kpi-sub">Converted via P-Chain</span>
-      </div>
-      <div class="kpi-cell kpi-alert">
-        <span class="kpi-label">SINGLE-KEY HALT RISK</span>
-        <span class="kpi-value mono" id="kpi-deact">—</span>
-        <span class="kpi-sub">1-of-1 deactivationOwner ≥33.4%</span>
-      </div>
-      <div class="kpi-cell">
-        <span class="kpi-label">CRITICAL FINDINGS</span>
-        <span class="kpi-value mono" id="kpi-crit">—</span>
-        <span class="kpi-sub" id="kpi-avg">Avg score —/100</span>
+      <div class="findings-grid">
+        <button type="button" class="finding-cell cell-light" data-jump-filter="acp77">
+          <div class="finding-top">
+            <span class="finding-num mono">01.</span>
+            <span class="finding-stat mono stat-crit" id="f-deact">—</span>
+          </div>
+          <h3>Single-Key Deactivation Halt</h3>
+          <p>ACP-77 mainnet L1s where a single <code>1-of-1</code> P-Chain <code>deactivationOwner</code> address controls ≥33.4% of active validator weight.</p>
+        </button>
+
+        <button type="button" class="finding-cell cell-tint" data-jump-filter="critical">
+          <div class="finding-top">
+            <span class="finding-num mono">02.</span>
+            <span class="finding-stat mono stat-crit" id="f-eoa">—</span>
+          </div>
+          <h3>EOA ValidatorManager Custody</h3>
+          <p>Publicly RPC-reachable L1s whose on-chain <code>ValidatorManager</code> or proxy admin resolves to a single Externally Owned Account.</p>
+        </button>
+
+        <button type="button" class="finding-cell cell-tint" data-jump-filter="runway">
+          <div class="finding-top">
+            <span class="finding-num mono">03.</span>
+            <span class="finding-stat mono stat-warn" id="f-runway">—</span>
+          </div>
+          <h3>ACP-77 Fee Runway Exposure</h3>
+          <p>Tracks days until ≥33.4% of validator weight exhausts its P-Chain AVAX balance at the <code>512 nAVAX/sec</code> continuous fee floor.</p>
+        </button>
+
+        <button type="button" class="finding-cell cell-light" data-jump-filter="icm">
+          <div class="finding-top">
+            <span class="finding-num mono">04.</span>
+            <span class="finding-stat mono" id="f-icm">—</span>
+          </div>
+          <h3>Warp &amp; Teleporter ICM Wiring</h3>
+          <p>Verifies active <code>0x0200…005</code> Warp precompiles, canonical <code>TeleporterMessenger</code> deployment, and 67% Warp forgery Nakamoto.</p>
+        </button>
       </div>
     </section>
 
-    <section id="leaderboard" class="board-section">
-      <div class="controls">
-        <div class="filter-group" role="group" aria-label="Filter L1s">
-          <button class="filter-btn active" data-filter="all">All L1s</button>
-          <button class="filter-btn" data-filter="acp77">ACP-77 Only</button>
-          <button class="filter-btn" data-filter="critical">Has Critical</button>
-          <button class="filter-btn" data-filter="icm">Teleporter ICM</button>
+    <!-- Main Leaderboard on stark #FFFFFF -->
+    <section id="leaderboard" class="board-band">
+      <div class="container">
+        <div class="board-head">
+          <div>
+            <h2>Mainnet L1 Leaderboard</h2>
+            <p class="muted-note">Select any row to open its 9-check deterministic report card. Unexposed RPC fields are marked <code>UNKNOWN</code>.</p>
+          </div>
+          <div class="controls">
+            <div class="filter-group" role="group" aria-label="Filter L1s">
+              <button type="button" class="filter-btn active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="acp77">ACP-77</button>
+              <button type="button" class="filter-btn" data-filter="critical">Critical</button>
+              <button type="button" class="filter-btn" data-filter="icm">ICM</button>
+            </div>
+            <input id="search-input" type="search" placeholder="Filter L1 or chain ID…" aria-label="Filter chains" />
+            <select id="sort-select" aria-label="Sort chains">
+              <option value="score">Score: High → Low</option>
+              <option value="score_asc">Risk: Most Critical</option>
+              <option value="validators">Validators: Most</option>
+              <option value="runway">Runway: Shortest</option>
+            </select>
+          </div>
         </div>
-        <div class="search-sort">
-          <input id="search-input" type="search" placeholder="Filter L1, chain ID, subnet…" aria-label="Filter chains" />
-          <select id="sort-select" aria-label="Sort chains">
-            <option value="score">Sort: Score (High → Low)</option>
-            <option value="score_asc">Sort: Risk (Most Critical First)</option>
-            <option value="validators">Sort: Validators</option>
-            <option value="runway">Sort: Shortest Halt Runway</option>
-          </select>
-        </div>
-      </div>
 
-      <div class="table-wrap">
-        <table class="board-table">
-          <thead>
-            <tr>
-              <th>Avalanche L1</th>
-              <th>Grade</th>
-              <th>Validators · N33 / N67</th>
-              <th>ACP-77 Halt Runway</th>
-              <th>Deactivation Key</th>
-              <th>ValidatorManager Gov</th>
-              <th>ICM &amp; Precompiles</th>
-            </tr>
-          </thead>
-          <tbody id="table-body">
-            <tr><td colspan="7" class="empty-row">Loading live mainnet snapshot…</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th>Avalanche L1</th>
+                <th>Grade</th>
+                <th>Validators · N33 / N67</th>
+                <th>ACP-77 Halt Runway</th>
+                <th>Deactivation Key</th>
+                <th>ValidatorManager</th>
+                <th>ICM &amp; Precompiles</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr><td colspan="7" class="empty-row">Loading live mainnet snapshot…</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <p class="table-footnote">
-        Click any row to inspect the full 9-check deterministic report card, P-Chain IDs, and on-chain evidence.
-        Fields marked <span class="badge badge-unknown">UNKNOWN</span> were not exposed by public RPCs and are never guessed.
-      </p>
     </section>
 
-    <section id="methodology" class="method-section">
-      <div class="section-head">
-        <h2>Methodology &amp; Neutral Disclosure</h2>
-        <p>Every check is deterministic, read-only, and reproducible directly against Avalanche P-Chain and L1 EVM RPCs.</p>
-      </div>
-      <div class="method-grid">
-        <article class="method-card">
-          <h3>1. ACP-77 Continuous Fee Runway</h3>
-          <p>
-            Under ACP-77, each active L1 validator draws continuous fees from its P-Chain AVAX balance at a minimum floor of
-            <strong>512 nAVAX/sec</strong> (~1.327 AVAX/month). L1Warden sorts validators by ascending runway and computes
-            <strong>Quorum Halt Runway</strong>: the exact day cumulative depleted weight reaches <strong>≥33.4%</strong>.
-          </p>
-        </article>
-        <article class="method-card">
-          <h3>2. DeactivationOwner &amp; Nakamoto</h3>
-          <p>
-            Even with 20+ validator nodes, if a single <code>1-of-1</code> P-Chain address is set as <code>deactivationOwner</code>
-            for ≥33.4% of total weight, one compromised key can deactivate validators and halt the L1. L1Warden measures both
-            node-level Nakamoto (33.4% halt / 67% Warp forgery) and key-level deactivation concentration.
-          </p>
-        </article>
-        <article class="method-card">
-          <h3>3. ValidatorManager &amp; Precompiles</h3>
-          <p>
-            For ACP-77 L1s whose <code>managerAddress</code> resides on the L1, L1Warden inspects <code>owner()</code> and EIP-1967
-            proxy admin slots to classify governance as <strong>EOA</strong>, <strong>Safe Multisig</strong>, or <strong>Timelock</strong>,
-            and probes Subnet-EVM stateful precompiles (<code>0x0200…003</code> FeeManager, <code>…004</code> RewardManager,
-            <code>…005</code> Warp) plus canonical <code>TeleporterMessenger</code>.
-          </p>
-        </article>
+    <!-- Full-bleed #000000 Methodology & CLI Band -->
+    <section id="methodology" class="method-band">
+      <div class="container">
+        <div class="method-head">
+          <div>
+            <h2>Deterministic &amp; Reproducible</h2>
+            <p class="method-lede">Zero external dependencies. Run the exact scanner against Avalanche P-Chain and L1 RPCs in one command.</p>
+          </div>
+          <code class="cli-box">python3 scanner/l1warden.py --out docs/data/mainnet-report.json</code>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-cell">
+            <span class="method-num mono">01 / ACP-77 RUNWAY</span>
+            <h3>Continuous P-Chain Balance Depletion</h3>
+            <p>
+              Each ACP-77 validator draws fees from its P-Chain AVAX balance at a minimum floor of <code>512 nAVAX/s</code> (~1.327 AVAX/mo).
+              L1Warden sorts validators by ascending balance and reports the exact day cumulative depleted weight reaches <strong>≥33.4%</strong>.
+            </p>
+          </article>
+          <article class="method-cell">
+            <span class="method-num mono">02 / HALT &amp; WARP QUORUM</span>
+            <h3>Node vs. Key Concentration</h3>
+            <p>
+              High validator counts can hide single-key control. L1Warden computes both node-level Nakamoto (33.4% liveness halt / 67% Warp forgery)
+              and P-Chain <code>deactivationOwner</code> key concentration across every active validator.
+            </p>
+          </article>
+          <article class="method-cell">
+            <span class="method-num mono">03 / ON-CHAIN CUSTODY</span>
+            <h3>ValidatorManager &amp; Precompiles</h3>
+            <p>
+              Reads P-Chain <code>managerAddress</code>, inspects <code>owner()</code> and EIP-1967 proxy admin slots (EOA vs. Safe Multisig vs. Timelock),
+              and probes <code>0x0200…003</code> FeeManager, <code>…004</code> RewardManager, <code>…005</code> Warp, and <code>TeleporterMessenger</code>.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>L1Warden — MIT Open-Source Public Good for the Avalanche Ecosystem</span>
-      <span>Sovereign admin keys are design choices; report cards document verifiable trust assumptions without judgment.</span>
+      <span>L1Warden · MIT Open-Source Public Good</span>
+      <span>Sovereign admin keys are valid rollout choices; report cards document verifiable trust assumptions neutrally.</span>
     </div>
   </footer>
 
-  <div id="drawer-backdrop" class="drawer-backdrop" hidden>
-    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <div class="drawer-header">
-        <div>
-          <p class="eyebrow" id="drawer-sub">REPORT CARD</p>
-          <h2 id="drawer-title">Chain Name</h2>
-        </div>
-        <button id="drawer-close" class="close-btn" aria-label="Close report card">✕</button>
+  <dialog id="report-dialog" class="report-dialog" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-k mono" id="drawer-sub">REPORT CARD</p>
+        <h2 id="drawer-title">Chain Name</h2>
       </div>
-      <div id="drawer-body" class="drawer-body"></div>
-    </aside>
-  </div>
+      <button type="button" id="drawer-close" class="close-btn" aria-label="Close report card">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
